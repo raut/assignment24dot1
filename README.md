@@ -28,26 +28,26 @@ The high-level data that was gathered as part of this study are listed below, al
 ### Data Preparation
 Data was inspected for inconsistencies and workarounds developed. As one example, Yahoo's closing prices are 'split-adjusted', meaning historical prices are rescaled so that the stock chart has no jumps at a split. Option strikes, on the other hand, are recorded as they are listed on that day. A concrete example of the inconsistency this creates is to consider NVDA's closing price on January 3rd, 2022. On that day, the stock closed at around \$301 and options were quoted with strikes at about that value. Yahoo's split-adjusted closing price on that same day is \$30.12 because there was a 10-for-1 split two years in the future in 2024. Comparing a $30 closing price to a $300 strike price just doesn't work. A workaround was to create a second, un-split-adjusted (for lack of a better term) price for each stock with which to compare to option strikes. Other sanity checks included checking the bounds of the open-high-low-close pricing to ensure the low ≤ open, close ≤ high, all prices > 0, as well as ensuring daily volume ≥ 0 and searching for missing trading days (referencing the S&P 500 calendar).
 
-Data was split into developement and test sets. The data set used spans from January 2016 to December 2026. The latest, full, 12 months of trading data was reserved as the test set, so that spans from December 2025 through November 2026.
+Data was split into development and test sets. The data set used spans from January 2016 to December 2026. The latest, full, 12 months of trading data was reserved as the test set, so that spans from December 2025 through November 2026.
 
 ### Modeling
+Given that this problem touches on elements of regression and classification, a variety of models were chosen for the experiment. In addition, an ARIMA (AutoRegressive Integrated Moving Average) model was fitted for the purpose of generating additional features that were later fed into the models listed below.
 
+| Model | How it works |
+|---|---|
+| **Logistic regression** | Adds up the (scaled) inputs, each times a learned weight, and squashes the sum into a probability. Simple and stable. |
+| **Random forest** | Many decision trees, each grown on a random sample of rows and features; their votes are averaged.  |
+| **Gradient boosting** | Builds small trees one after another, each correcting the errors of the ones before. Usually the strongest model on tables of data like we have used here. |
+| **MLP**<br>(multi-layer perceptron) | A small neural network: two layers of learned combinations of the inputs, plus a learned embedding of the option expiry horizon. |
+| **LSTM** | A neural network that reads a sequence: the ticker's last 20, 60 or 126 trading days' worth of daily features (returns, volatility, RSI, trend, volume, VIX, implied volatility), ending at the observation day. Its summary of that history is combined with the row's own inputs before the output. |
+| **Ensemble** | The average of the calibrated probabilities of the first four models, utilising "soft voting". Different models make different mistakes and averaging cancels out some of them. |
 
+### Model Evaluation
+Initially, when formulating the question to be answered here, I had wanted to define 'effectively predict the class of call options' as better than random chance. All of the models here easily surpassed that metric. The bar should be raised, however. As part of this investigation I became aware of N(d<sub>2</sub>), part of the Black-Scholes model (the development of which earned a Nobel prize for its creators). This metric represents the probability that a call option will expire ITM and is derived from some of the other features that were gathered as part of this exercise. It does not require any fancy machine learning models to be trained for its derivation. So the real test is in comparing our results to what the market effectively uses already.
 
+Enter Brier skill.
 
-
-Stock market data is time series data. A stock, like AAPL, has live market pricing data, given in US dollars on the NASDAQ, that changes second-by-second and may be analysed in varying timeframes.
-
-
-
-
-As input to this classification problem, there is a wealth of time-series data that can be derived from basic pricing data and used to provide additional dimensionality and potentially higher accuracy.
-
-
- One potential pathway is fitting an ARIMA model to this time series data and adding various outputs from this model to classifiers, which could take the shape of Random Forest, Recurrent Neural Networks, Gradient Boosted Trees such as XGBoost (Extreme Gradient Boosting), Support Vector Machines or other models. Before constructing and feeding any pipeline constructed to help with this problem space, data will need to be sanity checked as standard practice to ensure there are no missing values and all pricing data will be normalised.
-
-
-
-
-
-Stock market data is time series data. A stock, like AAPL, has live market pricing data, given in US dollars on the NASDAQ, that changes second by second and may be analysed in varying timeframes. For the purposes of this project, we will consider daily values only for reasons of simplicity, accessibility of the data at low or no cost and the resolution ultimately needed to answer the subject question. 
+Brier skill is a measure of how much better or worse a model's probability predictions are compared to a simple reference baseline. Here, our baseline will be N(d<sub>2</sub>), which was calculated prior to training our models. Brier skill is simple to interpret: a negative Brier skill score indicates a model is worse than the reference; 0 means the model is no better than the reference; positive values indicate a model beats the reference.
+![Validation accuracy](images/validation_accuracy.png)
+![Accuracy by ticker](images/accuracy_by_ticker.png)
+Models compared. The simplest models do best. Logistic regression and the random forest, with heavy regularisation, are as good as anything else; gradient boosting and the MLP are the least well calibrated; the LSTM's daily history gives it an edge only at long horizons in validation, which did not carry over to the test year. Averaging four models (the ensemble) is the most stable choice across folds and horizons, though on the test year its Brier skill stays below that of logistic regression.
