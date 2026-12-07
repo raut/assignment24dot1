@@ -43,11 +43,19 @@ Given that this problem touches on elements of regression and classification, a 
 | **Ensemble** | The average of the calibrated probabilities of the first four models, utilising "soft voting". Different models make different mistakes and averaging cancels out some of them. |
 
 ### Model Evaluation
-Initially, when formulating the question to be answered here, I had wanted to define 'effectively predict the class of call options' as better than random chance. All of the models here easily surpassed that metric. The bar should be raised, however. As part of this investigation I became aware of N(d<sub>2</sub>), part of the Black-Scholes model (the development of which earned a Nobel prize for its creators). This metric represents the probability that a call option will expire ITM and is derived from some of the other features that were gathered as part of this exercise. It does not require any fancy machine learning models to be trained for its derivation. So the real test is in comparing our results to what the market effectively uses already.
+Initially, when formulating the question to be answered here, I had wanted to define *'effectively predict the class of call options'* as better than random chance. All of the models here easily surpassed that metric. The bar should be raised, however. As part of this investigation I became aware of N(d<sub>2</sub>), part of the [Black-Scholes model](https://en.wikipedia.org/wiki/Black–Scholes_model) (the development of which earned a Nobel prize for its creators). This metric represents the probability that a call option will expire ITM and is derived from some of the other features that were gathered as part of this exercise. It does not require any fancy machine learning models to be trained for its derivation. So the real test is in comparing our results to what the market effectively uses already.
 
 Enter Brier skill.
 
 Brier skill is a measure of how much better or worse a model's probability predictions are compared to a simple reference baseline. Here, our baseline will be N(d<sub>2</sub>), which was calculated prior to training our models. Brier skill is simple to interpret: a negative Brier skill score indicates a model is worse than the reference; 0 means the model is no better than the reference; positive values indicate a model beats the reference.
+
 ![Validation accuracy](images/validation_accuracy.png)
+**Figure 1: Balanced Accuracy and Brier Skill at each option expiry horizon for each model.**
+
 ![Accuracy by ticker](images/accuracy_by_ticker.png)
+**Figure 2: Balanced Accuracy and Brier Skill for each Ticker, all horizons combined, for each model.**
+
 Models compared. The simplest models do best. Logistic regression and the random forest, with heavy regularisation, are as good as anything else; gradient boosting and the MLP are the least well calibrated; the LSTM's daily history gives it an edge only at long horizons in validation, which did not carry over to the test year. Averaging four models (the ensemble) is the most stable choice across folds and horizons, though on the test year its Brier skill stays below that of logistic regression.
+
+
+ ### Next Steps and Recommendations
