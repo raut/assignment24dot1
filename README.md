@@ -11,7 +11,23 @@ A primary challenge to overcome as part of undertaking this exercise is one of r
 A potential benefit of useful predictions of moneyness is in informing investment strategies for regular folks on small budgets without access to the systems that the Wall Street players have. As an example, consider a small stock market investor at home who has implemented a covered call writing strategy (writing option contracts on their own stock holdings). Having insight into the moneyness of the call option contracts they have written allows the investor to proactively buy back, or extend the expiry of, contracts that are likely to be unfavourable (rolling up or out, or both).
 
 ### Model Outcomes
+When considering machine learning techniques that could help us answer this question, consider that ultimately this is a classification problem. For a given call option position, we are asking if the contract will likely be either ITM or OTM at expiry — a binary classification. We will not be asking any models to spit out a predicted price, or price range — simply a binary classification. For this study, both regression and classification techniques were applied, all of which used supervised learning algorithms, meaning that the outcome of our 'moneyness' was known during the training of the models.
 
+### Data Acquisition
+
+
+
+
+
+Stock market data is time series data. A stock, like AAPL, has live market pricing data, given in US dollars on the NASDAQ, that changes second-by-second and may be analysed in varying timeframes.
+
+
+
+
+As input to this classification problem, there is a wealth of time-series data that can be derived from basic pricing data and used to provide additional dimensionality and potentially higher accuracy.
+
+
+ One potential pathway is fitting an ARIMA model to this time series data and adding various outputs from this model to classifiers, which could take the shape of Random Forest, Recurrent Neural Networks, Gradient Boosted Trees such as XGBoost (Extreme Gradient Boosting), Support Vector Machines or other models. Before constructing and feeding any pipeline constructed to help with this problem space, data will need to be sanity checked as standard practice to ensure there are no missing values and all pricing data will be normalised.
 
 
 
