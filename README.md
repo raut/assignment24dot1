@@ -52,10 +52,19 @@ Brier skill is a measure of how much better or worse a model's probability predi
 ![Validation accuracy](images/validation_accuracy.png)
 **Figure 1: Balanced Accuracy and Brier Skill at each option expiry horizon for each model.**
 
+In figure 1, it can be seen that N(d<sub>2</sub>) performs very well when compared to our models. Only Logistic Regression and LSTM beat at very long time horizons, whilst simultaneously being worse for shorter time horizons.
+
 ![Accuracy by ticker](images/accuracy_by_ticker.png)
 **Figure 2: Balanced Accuracy and Brier Skill for each Ticker, all horizons combined, for each model.**
 
-Models compared. The simplest models do best. Logistic regression and the random forest, with heavy regularisation, are as good as anything else; gradient boosting and the MLP are the least well calibrated; the LSTM's daily history gives it an edge only at long horizons in validation, which did not carry over to the test year. Averaging four models (the ensemble) is the most stable choice across folds and horizons, though on the test year its Brier skill stays below that of logistic regression.
+When looking at performance against individual tickers in figure 2, Brier skill shows our models are only mildly better for some stocks, worse for others.
 
+Out of the models tested, the simplest models did best. Logistic regression and the random forest, with heavy regularisation, are as good as anything else; gradient boosting and the MLP are the least well calibrated; the LSTM's daily history gives it an edge only at long horizons. Averaging four models (the ensemble) is the most stable choice across horizons, though on the test year its Brier skill stays below that of logistic regression.
+
+On balance, no model consistently outperformed N(d<sub>2</sub>) across all time horizons.
 
  ### Next Steps and Recommendations
+
+
+
+ [Link to notebooks](src/)
