@@ -14,9 +14,16 @@ A potential benefit of useful predictions of moneyness is in informing investmen
 When considering machine learning techniques that could help us answer this question, consider that ultimately this is a classification problem. For a given call option position, we are asking if the contract will likely be either ITM or OTM at expiry — a binary classification. We will not be asking any models to spit out a predicted price, or price range — simply a binary classification. For this study, both regression and classification techniques were applied, all of which used supervised learning algorithms, meaning that the outcome of our 'moneyness' was known during the training of the models.
 
 ### Data Acquisition
+The high-level data that was gathered as part of this study are listed below, along with the sources for that data. In some cases, we needed multiple sources due to reliability and/or completeness issues.
 
-
-
+| Source | Data | Why? |
+|---|---|---|
+| **Yahoo! Finance** | Daily open, high, low, close (OHLC) prices, adjusted close, volume, splits and dividends, earnings dates | A widely-used source of financial data, with many client programming libraries available for it. Basic time-series stock market pricing data which ultimately decides the classification of an option at expiry. Earnings dates are important to capture as those dates often dramatically swing prices for a given stock. |
+| **Alpha Vantage** (paid source) | Historical, full, daily options chains with bid, ask, volume, Open Interest (OI), Implied Volatility (IV) and Greeks | A reliable and free source of comprehensive options-trading data could not be found for this study. These metrics are used extensively in the analysis and pricing of options contracts. |
+| **OptionsDX** | Free end-of-day options chains | Used primarily to cross-check the options chain data received from Alpha Vantage. Limited dates and tickers available. |
+| **DoltHub** | Earnings dates | Yahoo! Finance had an incomplete data set for the studied date range. |
+| **CBOE**  | VIX, VIX3M daily closes | The CBOE publishes these two indexes which represent the expected 30-day and 3-month S&P 500 volatility, respectively. This is commonly referred to as the "fear index" of the markets. |
+| **FRED**  | Daily 3- and 6-month Treasury yields DGS3MO, DGS6MO | This is the Federal Reserve Economic Data (FRED) database and these treasury yields are used as the 'risk-free rate', which is required for some of our derived features. |
 
 
 Stock market data is time series data. A stock, like AAPL, has live market pricing data, given in US dollars on the NASDAQ, that changes second-by-second and may be analysed in varying timeframes.
