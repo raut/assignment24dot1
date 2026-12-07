@@ -64,7 +64,6 @@ Out of the models tested, the simplest models did best. Logistic regression and 
 On balance, no model consistently outperformed N(d<sub>2</sub>) across all time horizons.
 
  ### Next Steps and Recommendations
-
-
+One application of a model that effectively classified the future class of call options before expiry would be in building out a dashboard to support options trading in a non-institutional setting. Given the findings above, a recommendation to any developer of dashboards related to classifying options would be to consider simply using N(d<sub>2</sub>) instead.
 
  [Link to notebooks](src/)
