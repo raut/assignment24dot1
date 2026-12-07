@@ -14,7 +14,7 @@ A potential benefit of useful predictions of moneyness is in informing investmen
 When considering machine learning techniques that could help us answer this question, consider that ultimately this is a classification problem. For a given call option position, we are asking if the contract will likely be either ITM or OTM at expiry — a binary classification. We will not be asking any models to spit out a predicted price, or price range — simply a binary classification. For this study, both regression and classification techniques were applied, all of which used supervised learning algorithms, meaning that the outcome of our 'moneyness' was known during the training of the models.
 
 ### Data Acquisition
-The high-level data that was gathered as part of this study are listed below, along with the sources for that data. In some cases, we needed multiple sources due to reliability and/or completeness issues.
+The high-level data that was gathered as part of this study are listed below, along with the sources for that data. In some cases, we needed multiple sources due to reliability and/or completeness issues. Data was pulled for the stocks AAPL, NVDA and TSLA, as well as the indexes SPY and QQQ (options can be traded on these too, so we have options data available).
 
 | Source | Data | Why? |
 |---|---|---|
@@ -24,6 +24,16 @@ The high-level data that was gathered as part of this study are listed below, al
 | **DoltHub** | Earnings dates | Yahoo! Finance had an incomplete data set for the studied date range. |
 | **CBOE**  | VIX, VIX3M daily closes | The CBOE publishes these two indexes which represent the expected 30-day and 3-month S&P 500 volatility, respectively. This is commonly referred to as the "fear index" of the markets. |
 | **FRED**  | Daily 3- and 6-month Treasury yields DGS3MO, DGS6MO | This is the Federal Reserve Economic Data (FRED) database and these treasury yields are used as the 'risk-free rate', which is required for some of our derived features. |
+
+### Data Preparation
+Data was inspected for inconsistencies and workarounds developed. As one example, Yahoo's closing prices are 'split-adjusted', meaning historical prices are rescaled so that the stock chart has no jumps at a split. Option strikes, on the other hand, are recorded as they are listed on that day. A concrete example of the inconsistency this creates is to consider NVDA's closing price on January 3rd, 2022. On that day, the stock closed at around \$301 and options were quoted with strikes at about that value. Yahoo's split-adjusted closing price on that same day is \$30.12 because there was a 10-for-1 split two years in the future in 2024. Comparing a $30 closing price to a $300 strike price just doesn't work. A workaround was to create a second, un-split-adjusted (for lack of a better term) price for each stock with which to compare to option strikes. Other sanity checks included checking the bounds of the open-high-low-close pricing to ensure the low ≤ open, close ≤ high, all prices > 0, as well as ensuring daily volume ≥ 0 and searching for missing trading days (referencing the S&P 500 calendar).
+
+Data was split into developement and test sets. The data set used spans from January 2016 to December 2026. The latest, full, 12 months of trading data was reserved as the test set, so that spans from December 2025 through November 2026.
+
+### Modeling
+
+
+
 
 
 Stock market data is time series data. A stock, like AAPL, has live market pricing data, given in US dollars on the NASDAQ, that changes second-by-second and may be analysed in varying timeframes.
