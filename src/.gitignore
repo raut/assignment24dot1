@@ -1,0 +1,48 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Local tool settings
+.claude/settings.local.json
+
+# Secrets: API keys are never stored in the repository
+.env
+.env.*
+*.key
+api_key*
+
+# Data. Committed: the cached source data notebook 01 reads (Alpha Vantage
+# option chains, included for evaluation of this personal research project
+# and to be removed afterwards, plus the small Yahoo, Cboe, FRED and earnings
+# files), so Run all needs no key and no download. Ignored: the OptionsDX
+# files (a manual download, used only for a cross-check that skips when they
+# are absent) and everything the notebooks rebuild (interim/, processed/,
+# exports/, audit files).
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+!data/raw/alphavantage/
+!data/raw/actions.parquet
+!data/raw/benchmarks.parquet
+!data/raw/earnings.parquet
+!data/raw/metadata.json
+!data/raw/prices.parquet
+!data/raw/rates.parquet
+!data/raw/vix.parquet
+
+# Personal tool setup (Colab MCP launcher)
+.mcp.json
